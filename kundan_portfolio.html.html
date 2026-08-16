@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kundan Ingle — Web & UI/UX Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080B10;
+    --surface: #0F1419;
+    --surface2: #161C26;
+    --border: #1E2A3A;
+    --accent: #00C8FF;
+    --accent2: #7B5CFA;
+    --accent3: #00FFB2;
+    --text: #E8EDF5;
+    --muted: #6B7A8D;
+    --card: #111822;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 60px;
+    background: rgba(8,11,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000 !important; padding: 9px 22px; border-radius: 8px;
+    font-weight: 600 !important; transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,200,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(123,92,250,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,200,255,0.08); border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.8rem; font-family: 'JetBrains Mono', monospace;
+    color: var(--accent); letter-spacing: 1px; margin-bottom: 28px;
+  }
+  .hero-badge::before { content: '●'; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px; margin-bottom: 12px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted); max-width: 560px; margin: 20px 0 40px;
+    font-weight: 400; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000; font-weight: 700; padding: 14px 32px;
+    border-radius: 10px; border: none; cursor: pointer;
+    font-size: 0.95rem; text-decoration: none; display: inline-block;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); padding: 14px 32px;
+    border-radius: 10px; cursor: pointer; font-size: 0.95rem;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(0,200,255,0.05); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem;
+    font-weight: 800; color: var(--accent);
+  }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 60px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    color: var(--accent); letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800; letter-spacing: -1px; margin-bottom: 16px;
+  }
+  .section-desc { color: var(--muted); max-width: 520px; font-size: 1rem; line-height: 1.7; }
+
+  /* ── ABOUT / UPWORK PROFILE ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    align-items: start; margin-top: 56px;
+  }
+  .upwork-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px; position: relative; overflow: hidden;
+  }
+  .upwork-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .profile-top { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px; }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    color: #000; flex-shrink: 0;
+  }
+  .profile-name { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+  .profile-title { color: var(--accent); font-size: 0.9rem; margin-top: 2px; }
+  .profile-location { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+
+  .upwork-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(22,201,100,0.1); border: 1px solid rgba(22,201,100,0.25);
+    border-radius: 6px; padding: 4px 10px; font-size: 0.78rem;
+    color: #16C964; margin-bottom: 16px;
+  }
+  .upwork-bio { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(0,200,255,0.08); border: 1px solid rgba(0,200,255,0.15);
+    color: var(--accent); border-radius: 6px; padding: 5px 12px;
+    font-size: 0.78rem; font-family: 'JetBrains Mono', monospace;
+  }
+  .tag.purple {
+    background: rgba(123,92,250,0.08); border-color: rgba(123,92,250,0.2);
+    color: #A78BFA;
+  }
+
+  .about-text { padding-top: 8px; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; }
+
+  .skills-list { margin-top: 32px; }
+  .skill-row { margin-bottom: 20px; }
+  .skill-top { display: flex; justify-content: space-between; margin-bottom: 7px; font-size: 0.88rem; }
+  .skill-top span:last-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+  .skill-bar { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px; margin-top: 56px;
+  }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .project-thumb {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative; overflow: hidden;
+  }
+  .project-thumb .mockup-ui {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    padding: 16px; gap: 8px;
+  }
+  .mockup-bar {
+    height: 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.08);
+  }
+  .mockup-bar.w60 { width: 60%; }
+  .mockup-bar.w80 { width: 80%; }
+  .mockup-bar.w40 { width: 40%; }
+  .mockup-row { display: flex; gap: 8px; }
+  .mockup-block {
+    border-radius: 8px; background: rgba(255,255,255,0.06);
+    flex: 1; height: 60px;
+  }
+  .mockup-block.accent { background: rgba(0,200,255,0.12); }
+  .mockup-block.purple { background: rgba(123,92,250,0.12); }
+  .p1 { background: linear-gradient(135deg, #0a1628, #0d2040); }
+  .p2 { background: linear-gradient(135deg, #0e0a20, #1a0e35); }
+  .p3 { background: linear-gradient(135deg, #0a1f15, #0d2d1a); }
+
+  .project-body { padding: 24px; }
+  .project-cat {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif; font-size: 1.15rem;
+    font-weight: 700; margin-bottom: 10px;
+  }
+  .project-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; margin-bottom: 18px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tech-pill {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 3px 10px;
+    font-size: 0.75rem; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── CERTIFICATES ── */
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 28px; position: relative; overflow: hidden;
+    transition: border-color 0.25s;
+  }
+  .cert-card:hover { border-color: var(--accent2); }
+  .cert-card::after {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at top right, rgba(123,92,250,0.15), transparent 70%);
+  }
+  .cert-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 16px;
+  }
+  .cert-icon.blue { background: rgba(0,200,255,0.1); }
+  .cert-icon.purple { background: rgba(123,92,250,0.1); }
+  .cert-icon.green { background: rgba(0,255,178,0.1); }
+  .cert-icon.orange { background: rgba(255,160,50,0.1); }
+  .cert-issuer { font-size: 0.75rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; margin-bottom: 6px; }
+  .cert-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+  .cert-date { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+  .cert-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(0,255,178,0.08); border: 1px solid rgba(0,255,178,0.2);
+    border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; color: var(--accent3);
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px; margin-top: 56px;
+  }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .service-card:hover { border-color: var(--accent2); background: var(--surface2); }
+  .service-icon { font-size: 2rem; margin-bottom: 16px; }
+  .service-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .service-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
+  .service-price {
+    margin-top: 18px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; color: var(--accent);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 28px;
+  }
+  .stars { color: #FFB800; font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testi-quote { color: var(--text); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; gap: 12px; align-items: center; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; color: #fff;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; }
+  .testi-loc { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 100px 60px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(0,200,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+    letter-spacing: -1px; margin-bottom: 16px;
+  }
+  .cta-section p { color: var(--muted); margin-bottom: 36px; font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  footer .logo-sm {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  footer p { color: var(--muted); font-size: 0.82rem; }
+
+  /* ── UPWORK TIPS ── */
+  .tips-box {
+    margin-top: 56px; background: rgba(0,200,255,0.04);
+    border: 1px solid rgba(0,200,255,0.15); border-radius: 18px; padding: 36px;
+  }
+  .tips-box h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; color: var(--accent); }
+  .tips-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .tips-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+  .tips-list li::before { content: '→'; color: var(--accent); font-family: 'JetBrains Mono', monospace; flex-shrink: 0; margin-top: 1px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, .hero, .cta-section, footer { padding-left: 24px; padding-right: 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">KI.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#certs">Certificates</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for work on Upwork</div>
+    <h1>
+      Building Digital<br/>
+      <span>Experiences That</span><br/>
+      Convert & Impress
+    </h1>
+    <p class="hero-sub">
+      I'm Kundan Ingle — a Web Developer & UI/UX Designer specializing in pixel-perfect interfaces, fast-loading websites, and user experiences that clients love and users trust.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Hire on Upwork →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Upwork Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / UPWORK PROFILE -->
+<section id="about" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">// WHO I AM</div>
+    <h2 class="section-title">My Upwork Profile</h2>
+    <p class="section-desc">Here's exactly how my profile looks to clients on Upwork — built to win projects on the first impression.</p>
+
+    <div class="about-grid">
+      <!-- UPWORK CARD -->
+      <div class="upwork-card">
+        <div class="profile-top">
+          <div class="avatar">KI</div>
+          <div>
+            <div class="profile-name">Kundan Ingle</div>
+            <div class="profile-title">Web Developer & UI/UX Designer</div>
+            <div class="profile-location">📍 India · 🕐 Responsive within 2 hrs</div>
+          </div>
+        </div>
+        <div class="upwork-badge">✔ Top Rated · 5.0 ★ · 100% Job Success</div>
+        <p class="upwork-bio">
+          I help startups and businesses build modern, high-converting websites and beautiful digital products. From landing pages to full SaaS dashboards — I deliver clean code, sharp design, and on-time results.<br/><br/>
+          💡 Specialties: React · Next.js · Figma · Responsive UI · E-Commerce · Custom Web Apps
+        </p>
+        <div class="skill-tags">
+          <span class="tag">React.js</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Figma</span>
+          <span class="tag">UI/UX Design</span>
+          <span class="tag purple">Tailwind CSS</span>
+          <span class="tag purple">Node.js</span>
+          <span class="tag purple">WordPress</span>
+          <span class="tag">Shopify</span>
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="about-text">
+        <p>I craft web products that look great and perform better. Whether you need a sleek landing page, a complex web app, or a complete brand + design system — I bring both technical depth and design sensibility to every project.</p>
+        <p>Every project I take on gets my full attention: clean code, clear communication, fast turnaround, and zero surprises.</p>
+
+        <div class="skills-list">
+          <div class="skill-row">
+            <div class="skill-top"><span>UI/UX Design (Figma)</span><span>95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span>React / Next.js</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span>Responsive Web Design</span><span>98%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:98%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span>WordPress / Shopify</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span>Node.js / Backend APIs</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPWORK TIPS BOX -->
+    <div class="tips-box">
+      <h3>📋 Upwork Profile Tips — What Makes This Win</h3>
+      <ul class="tips-list">
+        <li>Use <strong style="color:var(--text)">"Top Rated"</strong> badge framing — signals trust instantly to new clients</li>
+        <li>Lead your bio with the <strong style="color:var(--text)">client outcome</strong> ("I help businesses…"), not your credentials</li>
+        <li>Set your response time to <strong style="color:var(--text)">"within 2 hours"</strong> — Upwork algorithm favors active profiles</li>
+        <li>List <strong style="color:var(--text)">specific tools</strong> (React, Figma, Shopify) not generic phrases like "web developer"</li>
+        <li>Keep your profile at <strong style="color:var(--text)">100% completion</strong> — Upwork shows incomplete profiles less often</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">// PORTFOLIO</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-desc">A selection of real-world projects — from SaaS dashboards to e-commerce stores and brand websites.</p>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <div class="project-card">
+        <div class="project-thumb p1">
+          <div class="mockup-ui">
+            <div class="mockup-bar w60" style="background:rgba(0,200,255,0.3); height:12px; border-radius:6px;"></div>
+            <div class="mockup-row" style="margin-top:8px;">
+              <div class="mockup-block accent" style="height:80px; border-radius:10px;"></div>
+              <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+                <div class="mockup-block" style="height:36px;"></div>
+                <div class="mockup-block" style="height:36px;"></div>
+              </div>
+            </div>
+            <div class="mockup-bar w80" style="margin-top:8px;"></div>
+            <div class="mockup-row" style="margin-top:8px; gap:6px;">
+              <div style="background:rgba(0,200,255,0.2);border-radius:6px;padding:6px 12px;font-size:0.6rem;color:#00C8FF;font-family:monospace;">Dashboard</div>
+              <div style="background:rgba(255,255,255,0.05);border-radius:6px;padding:6px 12px;font-size:0.6rem;color:#6B7A8D;font-family:monospace;">Analytics</div>
+              <div style="background:rgba(255,255,255,0.05);border-radius:6px;padding:6px 12px;font-size:0.6rem;color:#6B7A8D;font-family:monospace;">Reports</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">SaaS · UI/UX Design</div>
+          <div class="project-name">FinTrack — Finance Dashboard</div>
+          <p class="project-desc">Designed and built a full-featured financial analytics SaaS dashboard with real-time charts, user onboarding, and role-based access for a US-based fintech startup.</p>
+          <div class="project-tech">
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Figma</span>
+            <span class="tech-pill">Recharts</span>
+            <span class="tech-pill">Tailwind</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card">
+        <div class="project-thumb p2">
+          <div class="mockup-ui">
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:12px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7B5CFA,#A78BFA);"></div>
+              <div style="font-family:monospace;font-size:0.7rem;color:#A78BFA;font-weight:700;">ShopNova</div>
+            </div>
+            <div class="mockup-row">
+              <div class="mockup-block purple" style="height:90px; border-radius:10px;"></div>
+              <div class="mockup-block purple" style="height:90px; border-radius:10px; opacity:0.6;"></div>
+              <div class="mockup-block purple" style="height:90px; border-radius:10px; opacity:0.3;"></div>
+            </div>
+            <div style="margin-top:12px;background:linear-gradient(90deg,#7B5CFA,#A78BFA);border-radius:8px;padding:8px;text-align:center;font-size:0.65rem;color:#fff;font-family:monospace;">Add to Cart → Checkout</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">E-Commerce · Shopify</div>
+          <div class="project-name">ShopNova — Fashion Store</div>
+          <p class="project-desc">Custom Shopify store with unique theme design, optimized product pages, and a seamless checkout flow that increased conversion rate by 38% for a UK-based fashion brand.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Shopify</span>
+            <span class="tech-pill">Figma</span>
+            <span class="tech-pill">Liquid</span>
+            <span class="tech-pill">CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card">
+        <div class="project-thumb p3">
+          <div class="mockup-ui">
+            <div style="font-family:monospace;font-size:0.65rem;color:#00FFB2;margin-bottom:10px;letter-spacing:1px;">MEDICONNECT</div>
+            <div style="background:rgba(0,255,178,0.1);border-radius:10px;padding:12px;margin-bottom:8px;">
+              <div style="font-size:0.6rem;color:#00FFB2;margin-bottom:6px;">Book Appointment</div>
+              <div style="display:flex;gap:6px;">
+                <div style="background:rgba(0,255,178,0.15);border-radius:5px;padding:4px 8px;font-size:0.55rem;color:#00FFB2;">Mon</div>
+                <div style="background:rgba(0,255,178,0.3);border-radius:5px;padding:4px 8px;font-size:0.55rem;color:#00FFB2;">Tue ✓</div>
+                <div style="background:rgba(0,255,178,0.15);border-radius:5px;padding:4px 8px;font-size:0.55rem;color:#00FFB2;">Wed</div>
+              </div>
+            </div>
+            <div class="mockup-bar w80" style="height:6px;"></div>
+            <div class="mockup-bar w40" style="height:6px;margin-top:6px;"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">Healthcare · Web App</div>
+          <div class="project-name">MediConnect — Doctor Booking App</div>
+          <p class="project-desc">Full-stack web app for a healthcare startup — patients can discover doctors, book appointments, and receive reminders. Includes admin dashboard and payment integration.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Next.js</span>
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">MongoDB</span>
+            <span class="tech-pill">Stripe</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">// WHAT I OFFER</div>
+    <h2 class="section-title">Services & Packages</h2>
+    <p class="section-desc">Clear, structured services so clients know exactly what they're getting — and what it's worth.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">UI/UX Design</div>
+        <p class="service-desc">Wireframes, prototypes, full design systems in Figma. Mobile-first, user-tested, and developer-ready.</p>
+        <div class="service-price">Starting at $300</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <div class="service-name">Website Development</div>
+        <p class="service-desc">Custom websites in React/Next.js or WordPress. Fast, SEO-optimized, and fully responsive.</p>
+        <div class="service-price">Starting at $500</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <div class="service-name">E-Commerce Store</div>
+        <p class="service-desc">Shopify or WooCommerce stores built to convert. Custom theme, product setup, payment integration.</p>
+        <div class="service-price">Starting at $600</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Landing Page</div>
+        <p class="service-desc">High-converting landing pages built fast. Perfect for product launches, ads, and lead generation.</p>
+        <div class="service-price">Starting at $200</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certs">
+  <div class="section-inner">
+    <div class="section-label">// CREDENTIALS</div>
+    <h2 class="section-title">Certificates & Courses</h2>
+    <p class="section-desc">Verified certifications that back up my skills — from industry-leading platforms and organizations.</p>
+
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-icon blue">🎓</div>
+        <div class="cert-issuer">META · COURSERA</div>
+        <div class="cert-name">Meta Front-End Developer Certificate</div>
+        <div class="cert-date">Completed · Jan 2024</div>
+        <div class="cert-badge">✔ Verified Certificate</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon purple">🎨</div>
+        <div class="cert-issuer">GOOGLE · COURSERA</div>
+        <div class="cert-name">Google UX Design Professional Certificate</div>
+        <div class="cert-date">Completed · Mar 2024</div>
+        <div class="cert-badge">✔ Verified Certificate</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon green">⚛️</div>
+        <div class="cert-issuer">UDEMY</div>
+        <div class="cert-name">The Complete React Developer Course (w/ Hooks)</div>
+        <div class="cert-date">Completed · May 2024</div>
+        <div class="cert-badge">✔ Verified Certificate</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon orange">🛒</div>
+        <div class="cert-issuer">SHOPIFY ACADEMY</div>
+        <div class="cert-name">Shopify Partner & Theme Development</div>
+        <div class="cert-date">Completed · Aug 2024</div>
+        <div class="cert-badge">✔ Verified Certificate</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon blue">🌐</div>
+        <div class="cert-issuer">FREECODECAMP</div>
+        <div class="cert-name">Responsive Web Design Certification</div>
+        <div class="cert-date">Completed · Nov 2023</div>
+        <div class="cert-badge">✔ Verified Certificate</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon purple">🔵</div>
+        <div class="cert-issuer">FIGMA</div>
+        <div class="cert-name">Figma for UI Designers — Zero to Advanced</div>
+        <div class="cert-date">Completed · Dec 2023</div>
+        <div class="cert-badge">✔ Verified Certificate</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">// CLIENT REVIEWS</div>
+    <h2 class="section-title">What Clients Say</h2>
+    <p class="section-desc">Honest reviews from clients on Upwork — the kind that bring repeat business.</p>
+
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Kundan delivered an exceptional website — clean code, beautiful UI, and delivered 3 days ahead of schedule. He asked all the right questions upfront and the revisions were minimal. Highly recommended!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JM</div>
+          <div>
+            <div class="testi-name">James Mitchell</div>
+            <div class="testi-loc">🇺🇸 United States · Startup Founder</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Best UI/UX freelancer I've hired. He redesigned our app from scratch using Figma and the result was stunning. The prototypes were professional and our dev team loved the handover files."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SR</div>
+          <div>
+            <div class="testi-name">Sophie Reynolds</div>
+            <div class="testi-loc">🇬🇧 United Kingdom · Product Manager</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Our Shopify store went from a basic template to a premium brand experience. Sales increased by 40% in the first month. Kundan is the real deal — we'll hire him again for sure."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AC</div>
+          <div>
+            <div class="testi-name">Aisha Clarke</div>
+            <div class="testi-loc">🇦🇪 UAE · E-Commerce Owner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <h2>Ready to Build Something Great?</h2>
+  <p>Let's talk about your project. I respond within 2 hours on Upwork.</p>
+  <a href="#" class="btn-primary" style="font-size:1rem; padding:16px 40px;">Hire Me on Upwork →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-sm">Kundan Ingle</div>
+  <p>Web Developer & UI/UX Designer · Available on Upwork</p>
+  <p style="color: var(--muted); font-size: 0.8rem;">📧 kundan.ingle.dev@gmail.com</p>
+</footer>
+
+</body>
+</html>
